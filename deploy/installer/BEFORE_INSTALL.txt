@@ -1,0 +1,27 @@
+Remote Agent Approval Bridge - Pre-Installation Notes
+=====================================================
+
+REQUIREMENTS:
+  - Windows 10/11 or Windows Server 2016+ (x64)
+  - SQL Server 2019+ (local or remote)
+  - Administrator privileges
+
+WHAT WILL BE INSTALLED:
+  - Bridge API Server (ASP.NET Core, self-contained)
+  - MCP Server for GitHub Copilot CLI integration
+  - Android Mobile App APK (optional, for sideloading)
+
+THE INSTALLER WILL:
+  1. Copy all server files to your chosen directory
+  2. Generate a secure JWT signing key
+  3. Create the BridgeDb database (if selected)
+  4. Apply database migrations
+  5. Register Bridge API as a Windows Service
+  6. Create a firewall rule for the API port
+
+PORTS:
+  - Default HTTPS port: 5001 (configurable in next step)
+
+NOTE: 
+  Make sure SQL Server is running and accessible before 
+  proceeding with database setup.

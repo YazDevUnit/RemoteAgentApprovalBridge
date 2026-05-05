@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Bridge.Mobile.Views.RequestDetailPage"
+             Title="Request Detail">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+
+            <!-- Risk Level Badge -->
+            <Frame BackgroundColor="{Binding Request.RiskColor}"
+                   Padding="10,5" CornerRadius="8"
+                   HorizontalOptions="Start" HasShadow="False">
+                <Label Text="{Binding Request.RiskLevel, StringFormat='⚠️ {0} Risk'}"
+                       TextColor="White" FontAttributes="Bold" FontSize="14" />
+            </Frame>
+
+            <!-- Title -->
+            <Label Text="{Binding Request.Title}"
+                   FontSize="22" FontAttributes="Bold" />
+
+            <!-- Agent & Time info -->
+            <Grid ColumnDefinitions="*,*" RowSpacing="5">
+                <Label Text="{Binding Request.AgentName, StringFormat='🤖 Agent: {0}'}"
+                       FontSize="13" TextColor="Gray" />
+                <Label Grid.Column="1"
+                       Text="{Binding Request.MachineName, StringFormat='💻 Machine: {0}'}"
+                       FontSize="13" TextColor="Gray" />
+            </Grid>
+
+            <Label Text="{Binding Request.TimeDisplay, StringFormat='⏱ {0}'}"
+                   FontSize="13" TextColor="OrangeRed" />
+
+            <!-- Message -->
+            <Frame Padding="15" CornerRadius="8" BackgroundColor="{AppThemeBinding Light=#f8f9fa, Dark=#2d2d44}">
+                <Label Text="{Binding Request.Message}" FontSize="15" />
+            </Frame>
+
+            <!-- Recommended Action -->
+            <Label Text="{Binding Request.RecommendedOption, StringFormat='💡 Recommended: {0}'}"
+                   FontSize="14" FontAttributes="Italic" TextColor="#4361ee"
+                   IsVisible="{Binding Request.RecommendedOption, Converter={StaticResource StringNotEmptyConverter}}" />
+
+            <!-- Option Buttons -->
+            <Label Text="Choose an option:" FontSize="16" FontAttributes="Bold"
+                   IsVisible="{Binding ShowOptions}" />
+
+            <FlexLayout Wrap="Wrap" Direction="Row" JustifyContent="Start"
+                        IsVisible="{Binding ShowOptions}">
+                <BindableLayout.ItemsSource>
+                    <Binding Path="Request.Options" />
+                </BindableLayout.ItemsSource>
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <Button Text="{Binding .}"
+                                Margin="5"
+                                Padding="15,10"
+                                CornerRadius="8"
+                                BackgroundColor="#4361ee"
+                                TextColor="White"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.AnswerCommand}"
+                                CommandParameter="{Binding .}" />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </FlexLayout>
+
+            <!-- Additional Instructions -->
+            <Label Text="Additional instructions (optional):"
+                   FontSize="14" />
+
+            <Editor Text="{Binding AdditionalText}"
+                    Placeholder="Type any additional instructions here..."
+                    HeightRequest="100"
+                    AutoSize="TextChanges" />
+
+            <!-- Quick Action Buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Text="✅ Approve"
+                        Command="{Binding QuickApproveCommand}"
+                        BackgroundColor="#2ecc71"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        HeightRequest="50" />
+
+                <Button Grid.Column="1"
+                        Text="❌ Deny"
+                        Command="{Binding QuickDenyCommand}"
+                        BackgroundColor="#e74c3c"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        HeightRequest="50" />
+            </Grid>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               Color="#4361ee" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

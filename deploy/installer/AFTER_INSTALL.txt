@@ -1,0 +1,54 @@
+Installation Complete!
+=====================
+
+NEXT STEPS:
+
+1. VERIFY THE API
+   Open your browser to: https://localhost:5001/swagger
+   You should see the Swagger UI with all API endpoints.
+
+2. REGISTER A USER ACCOUNT
+   Use Swagger or PowerShell:
+   
+   Invoke-RestMethod -Uri "https://localhost:5001/api/auth/register" `
+     -Method Post -ContentType "application/json" `
+     -Body '{"username":"admin","email":"you@email.com","password":"YourPass123!","displayName":"Admin"}'
+
+3. CREATE AN AGENT CLIENT (to get an API key)
+   Login first, then create an agent:
+
+   $login = Invoke-RestMethod -Uri "https://localhost:5001/api/auth/login" `
+     -Method Post -ContentType "application/json" `
+     -Body '{"email":"you@email.com","password":"YourPass123!"}'
+
+   $agent = Invoke-RestMethod -Uri "https://localhost:5001/api/agentclients" `
+     -Method Post -ContentType "application/json" `
+     -Headers @{ Authorization = "Bearer $($login.token)" } `
+     -Body '{"name":"my-agent","description":"Copilot CLI Agent"}'
+   
+   Write-Host "Your API Key: $($agent.rawApiKey)"
+   # SAVE THIS KEY! It is shown only once.
+
+4. CONFIGURE COPILOT CLI
+   Add to your MCP settings (~/.config/github-copilot/mcp.json):
+   
+   {
+     "mcpServers": {
+       "bridge-approval": {
+         "command": "C:\\BridgeApi\\mcp-server\\Bridge.McpServer.exe",
+         "env": {
+           "BRIDGE_API_URL": "https://YOUR-SERVER:5001",
+           "BRIDGE_API_KEY": "raab_YOUR_KEY_HERE"
+         }
+       }
+     }
+   }
+
+5. INSTALL MOBILE APP
+   The APK is at: <install-dir>\mobile\Bridge.Mobile.apk
+   Transfer to your Android phone and install.
+   Set the API URL in the app's Settings tab.
+
+LOGS:     <install-dir>\logs\
+SERVICE:  Windows Services > "BridgeApi"
+CONFIG:   <install-dir>\appsettings.json

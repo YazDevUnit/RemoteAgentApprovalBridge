@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Bridge.Mobile.Models"
+             x:Class="Bridge.Mobile.Views.HistoryPage"
+             Title="History">
+
+    <RefreshView IsRefreshing="{Binding IsBusy}"
+                 Command="{Binding RefreshCommand}">
+        <CollectionView ItemsSource="{Binding Requests}"
+                        SelectionMode="None"
+                        EmptyView="No history yet.">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ApprovalRequestModel">
+                    <Frame Margin="10,5" Padding="15"
+                           CornerRadius="8" HasShadow="True">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                            <Label Grid.Row="0" Text="{Binding Title}"
+                                   FontAttributes="Bold" FontSize="15" />
+
+                            <Frame Grid.Row="0" Grid.Column="1"
+                                   Padding="8,3" CornerRadius="12"
+                                   HasShadow="False"
+                                   BackgroundColor="{Binding Status, Converter={StaticResource StatusToColorConverter}}">
+                                <Label Text="{Binding Status}"
+                                       TextColor="White" FontSize="11" />
+                            </Frame>
+
+                            <Label Grid.Row="1" Grid.ColumnSpan="2"
+                                   Text="{Binding Message}"
+                                   FontSize="12" TextColor="Gray"
+                                   MaxLines="1" LineBreakMode="TailTruncation" />
+
+                            <HorizontalStackLayout Grid.Row="2" Grid.ColumnSpan="2" Spacing="10">
+                                <Label Text="{Binding AgentName, StringFormat='🤖 {0}'}"
+                                       FontSize="11" TextColor="Gray" />
+                                <Label Text="{Binding CreatedAt, StringFormat='{0:g}'}"
+                                       FontSize="11" TextColor="Gray" />
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </RefreshView>
+</ContentPage>

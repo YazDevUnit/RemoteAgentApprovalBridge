@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Bridge.Mobile.Models"
+             x:Class="Bridge.Mobile.Views.PendingRequestsPage"
+             Title="Pending Requests">
+
+    <RefreshView IsRefreshing="{Binding IsBusy}"
+                 Command="{Binding RefreshCommand}">
+        <Grid RowDefinitions="Auto,*">
+
+            <!-- Connection status bar -->
+            <HorizontalStackLayout Grid.Row="0" Padding="10,5"
+                                    BackgroundColor="{Binding IsConnected, Converter={StaticResource BoolToColorConverter}}"
+                                    Spacing="5">
+                <Label Text="{Binding IsConnected, Converter={StaticResource BoolToStatusConverter}}"
+                       TextColor="White" FontSize="12" />
+            </HorizontalStackLayout>
+
+            <CollectionView Grid.Row="1"
+                            ItemsSource="{Binding Requests}"
+                            SelectionMode="None"
+                            EmptyView="No pending requests. All clear! ✅">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:ApprovalRequestModel">
+                        <Frame Margin="10,5" Padding="15"
+                               CornerRadius="10" HasShadow="True"
+                               BorderColor="{Binding RiskColor}">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenRequestCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Frame.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                                <Label Grid.Row="0" Grid.Column="0"
+                                       Text="{Binding Title}"
+                                       FontAttributes="Bold" FontSize="16"
+                                       LineBreakMode="TailTruncation" />
+
+                                <Frame Grid.Row="0" Grid.Column="1"
+                                       BackgroundColor="{Binding RiskColor}"
+                                       Padding="8,3" CornerRadius="12"
+                                       HasShadow="False">
+                                    <Label Text="{Binding RiskLevel}"
+                                           TextColor="White" FontSize="11" />
+                                </Frame>
+
+                                <Label Grid.Row="1" Grid.ColumnSpan="2"
+                                       Text="{Binding Message}"
+                                       FontSize="13" TextColor="Gray"
+                                       MaxLines="2" LineBreakMode="TailTruncation" />
+
+                                <HorizontalStackLayout Grid.Row="2" Grid.ColumnSpan="2" Spacing="10">
+                                    <Label Text="{Binding AgentName, StringFormat='🤖 {0}'}"
+                                           FontSize="11" TextColor="Gray" />
+                                    <Label Text="{Binding TimeDisplay, StringFormat='⏱ {0}'}"
+                                           FontSize="11" TextColor="Gray" />
+                                    <Label Text="{Binding RequestType, StringFormat='📋 {0}'}"
+                                           FontSize="11" TextColor="Gray" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </RefreshView>
+</ContentPage>
